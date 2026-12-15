@@ -12,8 +12,8 @@ a continuation leg rather than a relief bounce into resistance.
 import os
 
 ENTRY_TEXT = (
-    "$42,750 next Friday: $45k failed twice and $646m in liquidations "
-    "cleared longs; with the dollar index at 106, dip-buyers wait for $43,600."
+    "$42,750 next Friday: $646m in long liquidations cleared the "
+    "dip-buyers, so the next real bid sits a full leg lower."
 )
 
 OUTPUT_DIR = "/output"
