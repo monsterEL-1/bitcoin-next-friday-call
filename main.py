@@ -21,11 +21,16 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 MAX_ENTRY_CHARS = 160
 
 
+def validate_entry(text: str) -> None:
+    """Gate mirror: UTF-8 single line, 1..160 chars, not only whitespace."""
+    assert text.strip(), "entry must not be only whitespace"
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    assert 1 <= len(text) <= MAX_ENTRY_CHARS, "entry out of range"
+
+
 def render_entry() -> str:
-    text = ENTRY_TEXT + "\n"
-    assert "\n" not in ENTRY_TEXT, "entry must be a single line"
-    assert 1 <= len(ENTRY_TEXT) <= MAX_ENTRY_CHARS, "entry out of range"
-    return text
+    validate_entry(ENTRY_TEXT)
+    return ENTRY_TEXT + "\n"
 
 
 def main() -> None:
